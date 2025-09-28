@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kotak Surat Motivasi</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: linear-gradient(to bottom, #a1c4fd, #c2e9fb);
+      margin: 0;
+    }
+
+    .container {
+      text-align: center;
+    }
+
+    .mailbox {
+      width: 250px;
+      height: 150px;
+      background-color: #ffe4c4;
+      border: 3px solid #deb887;
+      border-radius: 15px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      text-align: center;
+      padding: 20px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      transition: transform 0.3s, background-color 0.3s;
+      font-weight: bold;
+    }
+
+    .mailbox:hover {
+      transform: scale(1.08) rotate(-2deg);
+      background-color: #ffdead;
+    }
+
+    #photo {
+      display: none;
+      margin-top: 20px;
+      border-radius: 15px;
+      max-width: 220px;
+      opacity: 0;
+      transition: opacity 1s;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+
+    #message {
+      margin-top: 20px;
+      font-size: 18px;
+      color: #333;
+      display: none;
+      white-space: pre-wrap;
+      max-width: 300px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .typing {
+      border-right: 2px solid #333;
+      animation: blink 0.7s infinite;
+    }
+
+    @keyframes blink {
+      0%, 50%, 100% { border-color: #333; }
+      25%, 75% { border-color: transparent; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="mailbox" onclick="openMailbox()">
+      Klik Kotak Surat 💌
+    </div>
+
+    <img id="photo" src="https://uploads.onecompiler.io/436r9tc46/43y3y6cuk/WhatsApp%20Image%202025-09-29%20at%2002.30.27_16193cbe.jpg" alt="Foto Motivasi">
+
+    <div id="message"></div>
+  </div>
+
+  <script>
+    const messageText = "Halo Lify! Semangat ya sayang kuliahnya hehe, apa lagi itu apasi yang nyusun pfft kesian, gapapa harus tetep semangat❤️\nJANGAN LUPA MAKAN MAU SESIBUK APAPUN ITU😡😡, trus jangan sering sering pulang main malem malemm heyy.";
+
+    function typeMessage(element, text, speed = 50) {
+      let i = 0;
+      element.style.display = "block";
+      element.classList.add("typing");
+
+      const interval = setInterval(() => {
+        element.textContent += text.charAt(i);
+        i++;
+        if (i >= text.length) {
+          clearInterval(interval);
+          element.classList.remove("typing");
+        }
+      }, speed);
+    }
+
+    function openMailbox() {
+      const photo = document.getElementById('photo');
+      const message = document.getElementById('message');
+
+      // tampilkan foto dengan fade-in
+      photo.style.display = "block";
+      setTimeout(() => {
+        photo.style.opacity = 1;
+      }, 100);
+
+      // ketik pesan setelah foto muncul
+      setTimeout(() => {
+        typeMessage(message, messageText, 50);
+      }, 1200);
+    }
+  </script>
+</body>
+</html>
